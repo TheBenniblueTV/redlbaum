@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Redline – Download startet …</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/assets/style.css?v=6">
+</head>
+<body>
+  <!-- Served for /download/latest and /download/chatbot/latest: forwards to the newest file on GitHub. -->
+  <main class="wrap">
+    <div class="panel">
+      <div class="kicker">Download</div>
+      <h1 id="title">Download startet …</h1>
+      <p class="lead" id="text">Einen Moment, die neueste Version wird gesucht.</p>
+      <a class="btn" href="/">Zur Download-Seite</a>
+    </div>
+  </main>
+  <script src="/assets/releases.js?v=6"></script>
+  <script>
+    (async () => {
+      const kind = location.pathname.includes("chatbot") ? "chatbot" : "app";
+      try {
+        const { releases } = await window.RedlineReleases.load(kind);
+        const latest = releases.find((r) => r.latest);
+        if (!latest) throw new Error("Es wurde noch keine Version veröffentlicht.");
+        document.getElementById("text").textContent = "Version " + latest.version + " wird heruntergeladen …";
+        location.replace(latest.url);
+      } catch (e) {
+        document.getElementById("title").textContent = "Download nicht möglich";
+        document.getElementById("text").textContent = e.message || "Bitte später erneut versuchen.";
+      }
+    })();
+  </script>
+</body>
+</html>

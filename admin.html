@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Redline – Version veröffentlichen</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/assets/style.css?v=6">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/logo.png" alt=""><b>Redline <span>Racing</span> Sim</b></a>
+      <nav><a href="/">← Zur Download-Seite</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="panel">
+      <div class="kicker">Admin</div>
+      <h1>Neue Version veröffentlichen</h1>
+      <p class="lead">Die Dateien liegen als <b>Releases</b> im GitHub-Repository dieser Website. Hier die Angaben ausfüllen, dann öffnet sich GitHub mit allem vorausgefüllt. Dort nur noch die Datei hineinziehen und veröffentlichen. Nur wer auf GitHub Schreibrechte am Repository hat, kann veröffentlichen.</p>
+
+      <div class="card">
+        <div id="msg" class="msg" hidden></div>
+        <form id="form">
+          <div class="field">
+            <label for="kind">Produkt</label>
+            <select id="kind"></select>
+          </div>
+          <div class="field">
+            <label for="ver">Versionsnummer</label>
+            <input id="ver" type="text" placeholder="1.0.0" required>
+            <div class="hint">Format 1.2.0 · Vorabversionen mit Zusatz, z. B. 1.2.0-beta (werden nicht als „Aktuell“ angeboten).</div>
+          </div>
+          <div class="field">
+            <label for="notes">Was ist neu? (optional)</label>
+            <textarea id="notes" placeholder="- Neue Race-Calendar-Ansicht&#10;- Fehler beim Login behoben"></textarea>
+            <div class="hint">Zeilen mit „- “ am Anfang werden als Liste angezeigt.</div>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" type="submit" id="go">Auf GitHub veröffentlichen ↗</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <b>Auf GitHub dann:</b>
+        <ol class="howto">
+          <li>Die Datei (<code>.exe</code>, <code>.msi</code> oder <code>.zip</code>, bis 2 GB) in das Feld <b>„Attach binaries“</b> ziehen und warten, bis der Upload fertig ist.</li>
+          <li>Unten auf <b>„Publish release“</b> klicken.</li>
+          <li>Nach spätestens 5 Minuten erscheint die Version auf der Download-Seite.</li>
+        </ol>
+        <div class="hint">Ändern oder löschen: unten bei der Version auf „Auf GitHub“ klicken und dort <b>Edit</b> bzw. <b>Delete</b> wählen.</div>
+      </div>
+
+      <div id="lists"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>© Redline Racing Sim</span><a href="/">Download-Seite</a></div>
+  </footer>
+
+  <script src="/assets/releases.js?v=6"></script>
+  <script src="/assets/admin.js?v=6"></script>
+</body>
+</html>
